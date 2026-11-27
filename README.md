@@ -1,42 +1,46 @@
-# Observability Stack: Prometheus · Grafana · Loki · Alertmanager · Zabbix
+<div align="center">
 
-[![CI](https://github.com/Mian-Basam/observability-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/Mian-Basam/observability-stack/actions)
-![Prometheus](https://img.shields.io/badge/Prometheus-2.54-E6522C?logo=prometheus&logoColor=white)
-![Grafana](https://img.shields.io/badge/Grafana-11-F46800?logo=grafana&logoColor=white)
-![Zabbix](https://img.shields.io/badge/Zabbix-7.0-D40000)
-![Level](https://img.shields.io/badge/level-intermediate%20→%20advanced-orange)
+# Observability Stack
 
-> A complete, self-contained **monitoring, logging and alerting platform**
-> that starts with one command, plus a demo service with **chaos
-> endpoints** so you can trigger real incidents and watch the whole
-> pipeline react.
->
-> **Portfolio level 4 of 5**: monitoring, logging and alerting.
+### Metrics, logs and alerting in one command, with chaos endpoints to trigger real incidents
 
----
+[![CI](https://img.shields.io/github/actions/workflow/status/Mian-Basam/observability-stack/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/Mian-Basam/observability-stack/actions)
+![Prometheus](https://img.shields.io/badge/Prometheus-2.54-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-11-F46800?style=for-the-badge&logo=grafana&logoColor=white)
+![Loki](https://img.shields.io/badge/Loki-Logs-F2CC0C?style=for-the-badge&logo=grafana&logoColor=black)
+![Zabbix](https://img.shields.io/badge/Zabbix-7.0-D40000?style=for-the-badge)
 
-## Table of contents
+<p>A complete, self-contained <b>monitoring, logging and alerting platform</b> that starts with one command, plus a demo service with <b>chaos endpoints</b> so you can trigger real incidents and watch the whole pipeline react.  <b>Portfolio level 4 of 5</b>: monitoring, logging and alerting.</p>
 
-1. [Introduction](#1-introduction)
-2. [Purpose of the project](#2-purpose-of-the-project)
-3. [Architecture](#3-architecture)
-4. [What is monitored](#4-what-is-monitored)
-5. [Tools and technologies](#5-tools-and-technologies)
-6. [File structure](#6-file-structure)
-7. [How to run: `run.sh`](#7-how-to-run-runsh)
-8. [Quick start](#8-quick-start)
-9. [Trigger an incident](#9-trigger-an-incident)
-10. [Alerts](#10-alerts)
-11. [Dashboards](#11-dashboards)
-12. [Zabbix](#12-zabbix)
-13. [Testing](#13-testing)
-14. [Bugs found by the tests](#14-bugs-found-by-the-tests)
-15. [Skills demonstrated](#15-skills-demonstrated)
-16. [Further documentation](#16-further-documentation)
+[**Quick Start**](#how-to-run-runsh) &nbsp;•&nbsp; [**Architecture**](#architecture) &nbsp;•&nbsp; [**Tech Stack**](#tools-and-technologies) &nbsp;•&nbsp; [**Structure**](#file-structure) &nbsp;•&nbsp; [**Testing**](#testing)
+
+</div>
 
 ---
 
-## 1. Introduction
+<details>
+<summary><b>Table of contents</b></summary>
+
+- [Introduction](#introduction)
+- [Purpose of the project](#purpose-of-the-project)
+- [Architecture](#architecture)
+- [What is monitored](#what-is-monitored)
+- [Tools and technologies](#tools-and-technologies)
+- [File structure](#file-structure)
+- [How to run: run.sh](#how-to-run-runsh)
+- [Quick start](#quick-start)
+- [Trigger an incident](#trigger-an-incident)
+- [Alerts](#alerts)
+- [Dashboards](#dashboards)
+- [Zabbix](#zabbix)
+- [Testing](#testing)
+- [Bugs found by the tests](#bugs-found-by-the-tests)
+- [Skills demonstrated](#skills-demonstrated)
+- [Further documentation](#further-documentation)
+
+</details>
+
+## Introduction
 
 This project runs a full observability platform in Docker Compose and
 points it at a small **"orders" demo service**:
@@ -55,7 +59,7 @@ A built-in load generator keeps traffic flowing, and `./run.sh chaos ...`
 injects errors, latency or downtime into the demo app so alerts actually
 fire and resolve.
 
-## 2. Purpose of the project
+## Purpose of the project
 
 **Problem it solves.** Without monitoring you learn about outages from
 your users. With bad monitoring you get flooded with noisy alerts and
@@ -84,7 +88,7 @@ watches them. The Ansible VMs from project 3 already run node_exporter and
 can be added to `prometheus/prometheus.yml`, and project 5 reuses the same
 Prometheus/Grafana approach for its API.
 
-## 3. Architecture
+## Architecture
 
 ```
    ┌──────────────┐  /metrics   ┌────────────┐  alerts   ┌──────────────┐  webhook  ┌────────────────┐
@@ -109,7 +113,7 @@ Prometheus/Grafana approach for its API.
 
 Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 
-## 4. What is monitored
+## What is monitored
 
 | Signal | Source | Examples |
 |---|---|---|
@@ -120,7 +124,7 @@ Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 | Logs | Promtail → Loki | all container logs; demo-app JSON fields parsed into labels |
 | Infrastructure (agent-based) | Zabbix agent 2 | Linux template: CPU, memory, filesystems, processes; web scenario |
 
-## 5. Tools and technologies
+## Tools and technologies
 
 ### Required to run
 
@@ -158,7 +162,10 @@ About **3 GB** free RAM (about **4.5 GB** with Zabbix). Ports 3000, 3100,
 | Orchestration | Docker Compose (profiles, healthchecks) |
 | Quality / CI | promtool tests, amtool, pytest, ruff, yamllint, GitHub Actions |
 
-## 6. File structure
+## File structure
+
+<details>
+<summary><b>Show the full file structure</b></summary>
 
 ```
 04-observability-stack/
@@ -224,7 +231,9 @@ About **3 GB** free RAM (about **4.5 GB** with Zabbix). Ports 3000, 3100,
 └── .github/workflows/ci.yml           # validate, rule tests, pytest, live pipeline, full stack check
 ```
 
-## 7. How to run: `run.sh`
+</details>
+
+## How to run: `run.sh`
 
 `run.sh` is the single entry point for this project and does not need
 `make`. It checks that Docker is running before starting anything.
@@ -253,7 +262,7 @@ About **3 GB** free RAM (about **4.5 GB** with Zabbix). Ports 3000, 3100,
 
 From the portfolio root you can also run `./run.sh 04 <command>`.
 
-## 8. Quick start
+## Quick start
 
 ```bash
 git clone https://github.com/Mian-Basam/observability-stack.git
@@ -274,7 +283,7 @@ cd observability-stack
 
 A load generator starts automatically, so the dashboards fill with data right away.
 
-## 9. Trigger an incident
+## Trigger an incident
 
 ```bash
 ./run.sh chaos errors 0.3    # 30% of requests fail
@@ -291,7 +300,7 @@ A load generator starts automatically, so the dashboards fill with data right aw
 The Grafana **Service Overview** dashboard shows the error ratio and
 latency spike, and the error log lines from Loki appear in the same view.
 
-## 10. Alerts
+## Alerts
 
 | Alert | Condition | For | Severity → receiver |
 |---|---|---|---|
@@ -314,7 +323,7 @@ On-call gets one page per incident instead of five.
 Every alert links to a runbook: [docs/RUNBOOKS.md](docs/RUNBOOKS.md).
 Design notes: [docs/ALERTING.md](docs/ALERTING.md).
 
-## 11. Dashboards
+## Dashboards
 
 Provisioned automatically from `grafana/dashboards/` as code:
 
@@ -324,7 +333,7 @@ Provisioned automatically from `grafana/dashboards/` as code:
 | **Host Overview** | CPU %, memory %, disk free %, network throughput, load average, container memory |
 | **Endpoint Probes** | probe up/down, probe duration, TLS days left, HTTP status codes |
 
-## 12. Zabbix
+## Zabbix
 
 ```bash
 ./run.sh start-zabbix       # first start takes ~1 min while Zabbix creates its schema
@@ -337,7 +346,7 @@ can be onboarded from a script or a CI pipeline instead of clicking
 through the UI. Read [docs/ZABBIX.md](docs/ZABBIX.md) for agent
 installation on VMs and a Prometheus vs Zabbix comparison.
 
-## 13. Testing
+## Testing
 
 | Test | Command | What it proves |
 |---|---|---|
@@ -358,13 +367,13 @@ PASS  HighErrorRate inhibited while the service is down
 CI runs all of the above, then starts the full Compose stack and checks
 that every scrape target is `up` and the dashboards were provisioned.
 
-## 14. Bugs found by the tests
+## Bugs found by the tests
 
 | Bug | How it was found | Fix |
 |---|---|---|
 | The inhibit rule used `equal: [job]`, but HighErrorRate comes from a recording rule aggregated `by (service)`, which **drops the `job` label**. Inhibition could never match, so on-call would have been paged twice per outage. | Live pipeline test: Alertmanager showed HighErrorRate `active` while ServiceDown was firing | `equal: [team]` plus an explicit `alertname!="ServiceDown"` target matcher; asserted in `test-live` |
 
-## 15. Skills demonstrated
+## Skills demonstrated
 
 Prometheus (scraping, relabeling, recording rules, PromQL, `predict_linear`,
 histograms) · alert design and **unit-testing alerts** · Alertmanager
@@ -373,7 +382,7 @@ code) · centralized logging with Loki/Promtail and LogQL · blackbox and TLS
 monitoring · **Zabbix** server/agent and API automation · Docker Compose ·
 incident simulation and runbooks.
 
-## 16. Further documentation
+## Further documentation
 
 | Document | Contents |
 |---|---|
@@ -386,3 +395,15 @@ incident simulation and runbooks.
 ---
 
 **Author:** Basil Ahtisham · [LinkedIn](https://linkedin.com/in/mianbasil) · [GitHub](https://github.com/Mian-Basam)
+
+---
+
+<div align="center">
+
+**Built by [Mian Basam Ahmad](https://github.com/Mian-Basam)** · Software Engineer & Tech Lead
+
+[![Blog](https://img.shields.io/badge/Blog-mian--basam.github.io-222222?style=flat-square&logo=githubpages&logoColor=white)](https://mian-basam.github.io) [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mian-basam-ahmad-68b997147/) [![GitHub](https://img.shields.io/badge/GitHub-Mian--Basam-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/Mian-Basam)
+
+<sub>If this project helped you, consider giving it a ⭐</sub>
+
+</div>
